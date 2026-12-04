@@ -84,3 +84,12 @@ repository root. [mix.exs](mix.exs) controls build dependencies and XLA selectio
   tests. The test alias also runs Ash setup/seeds.
 - Documentation-only edits need static link/command and diff checks, not GPU
   builds, migrations, training, paid LLM calls or running services.
+
+## Beads (`br`) tracker commits
+
+- Whenever you mutate `br` state (`create`, `update`, `close`, `dep`), run
+  `br sync --flush-only` and commit `.beads/issues.jsonl` with your task commit
+  (or in an immediate follow-up tracker commit if `br close` runs after the
+  code commit to reference its hash).
+- Stage explicit files rather than `git add -A` when unrelated work exists, and
+  do not leave `.beads/issues.jsonl` uncommitted at handoff or end of turn.
